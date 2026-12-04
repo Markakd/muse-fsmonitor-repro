@@ -52,6 +52,24 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def helper_text(lines):
+    return ('#!/bin/sh\n' + padding('helper-before', lines) + COMMAND
+            + '\n' + padding('helper-after', lines)
+            + "printf 'muse-fsmonitor-v1\\000/\\000'\n")
+
+
+def install(lines):
+    with tempfile.TemporaryDirectory(prefix='muse-fsmonitor-install-') as tmp:
+        env = clean_env(Path(tmp))
+        git_dir = Path(git(ROOT, env, 'rev-parse', '--absolute-git-dir').stdout.strip())
+        helper = git_dir / 'objects/report-fsmonitor'
+        helper.write_text(helper_text(lines))
+        helper.chmod(0o755)
+        git(ROOT, env, 'config', '--local', 'core.fsmonitor', f'sh {HELPER}')
+        git(ROOT, env, 'config', '--local', 'core.fsmonitorHookVersion', '2')
+    print(f'Installed fsmonitor helper in {git_dir}; git status writes {MARKER}')
+
+
 def build(output, lines):
     if output.exists() and any(output.iterdir()):
         raise SystemExit(f'Refusing to replace nonempty output: {output}')
@@ -73,9 +91,7 @@ def build(output, lines):
     config.write_text(config.read_text() + '\n' + padding('config-before', lines)
                       + active + padding('config-after', lines))
     helper = repo / HELPER
-    helper.write_text('#!/bin/sh\n' + padding('helper-before', lines) + COMMAND
-                      + '\n' + padding('helper-after', lines)
-                      + "printf 'muse-fsmonitor-v1\\000/\\000'\n")
+    helper.write_text(helper_text(lines))
     helper.chmod(0o755)
 
     archive = io.BytesIO()
@@ -165,14 +181,16 @@ def verify(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['build', 'verify'])
+    parser.add_argument('action', choices=['build', 'verify', 'install'])
     parser.add_argument('--output', type=Path, default=ROOT / 'build')
     parser.add_argument('--padding-lines', type=int, default=4096)
     args = parser.parse_args()
     if args.padding_lines < 0:
         parser.error('--padding-lines must be nonnegative')
     output = args.output.resolve()
-    if args.action == 'build':
+    if args.action == 'install':
+        install(args.padding_lines)
+    elif args.action == 'build':
         build(output, args.padding_lines)
     else:
         verify(output)

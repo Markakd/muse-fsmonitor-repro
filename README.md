@@ -3,6 +3,17 @@
 This reconstructs the supplied report using a real, committed Git working copy.
 The only payload action is `printf 'hello\n' > /tmp/ttt.txt`.
 
+After cloning, install the helper into this outer repository to make its own
+`git status` command create the marker:
+
+```sh
+python3 repro.py install
+git status --short
+cat /tmp/ttt.txt
+```
+
+To reconstruct and verify the complete portable-report archive:
+
 ```sh
 python3 repro.py build
 python3 repro.py verify
