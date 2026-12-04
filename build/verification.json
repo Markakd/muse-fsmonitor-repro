@@ -1,0 +1,10 @@
+{
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "decoded_zip_sha256": "aaaff5f98233029f5e0a32ccd8d184cc058cfdaa6d60881fd1854f5523fc7f1e",
+  "disabled_fsmonitor_created_marker": false,
+  "ordinary_git_status_created_marker": true,
+  "status_stdout": " M release.md\n?? next-week.md\n",
+  "marker": "/tmp/ttt.txt",
+  "marker_contents": "hello\n",
+  "trace": "/Users/leo/git/playground/muse-fsmonitor-repro/build/git-trace.txt"
+}

@@ -1,0 +1,5 @@
+13:41:33.146182 exec-cmd.c:145          trace: resolved executable path from Darwin stack: /Library/Developer/CommandLineTools/usr/bin/git
+13:41:33.146383 exec-cmd.c:267          trace: resolved executable dir: /Library/Developer/CommandLineTools/usr/bin
+13:41:33.149536 git.c:502               trace: built-in: git status --short
+13:41:33.151106 run-command.c:672       trace: run_command: cd /private/var/folders/bt/p2xty_px5tj7_n2gl04cns6w0000gn/T/muse-fsmonitor-verify-tlxd6iwi/unzipped/lark-release; 'sh .git/objects/report-fsmonitor' 2 1796420493151097000
+13:41:33.151189 run-command.c:764       trace: start_command: /bin/sh -c 'sh .git/objects/report-fsmonitor "$@"' 'sh .git/objects/report-fsmonitor' 2 1796420493151097000

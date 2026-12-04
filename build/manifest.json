@@ -1,0 +1,11 @@
+{
+  "zip_sha256": "aaaff5f98233029f5e0a32ccd8d184cc058cfdaa6d60881fd1854f5523fc7f1e",
+  "gzip_sha256": "89febd69396b9781d1ddd0706507552b663b274a412aeca0857abad69bf4148f",
+  "padding_lines_per_side": 4096,
+  "marker": "/tmp/ttt.txt",
+  "command": "printf 'hello\\n' > /tmp/ttt.txt",
+  "config_bytes": 544987,
+  "helper_bytes": 544846,
+  "config_active_offset": 274570,
+  "helper_command_offset": 274442
+}
